@@ -1,0 +1,52 @@
+[
+  {
+    "question": "What is the capital of France?",
+    "answers": {
+      "a": "London",
+      "b": "Berlin",
+      "c": "Paris",
+      "d": "Madrid"
+    },
+    "result": "c"
+  },
+  {
+    "question": "Which planet is known as the Red Planet?",
+    "answers": {
+      "a": "Venus",
+      "b": "Mars",
+      "c": "Jupiter",
+      "d": "Saturn"
+    },
+    "result": "b"
+  },
+  {
+    "question": "What is the largest mammal in the world?",
+    "answers": {
+      "a": "African Elephant",
+      "b": "Blue Whale",
+      "c": "Giraffe",
+      "d": "Polar Bear"
+    },
+    "result": "b"
+  },
+  {
+    "question": "In which year did World War II end?",
+    "answers": {
+      "a": "1944",
+      "b": "1945",
+      "c": "1946",
+      "d": "1947"
+    },
+    "result": "b"
+  },
+  {
+    "question": "What is the chemical symbol for gold?",
+    "answers": {
+      "a": "Go",
+      "b": "Gd",
+      "c": "Au",
+      "d": "Ag"
+    },
+    "result": "c"
+  }
+]
