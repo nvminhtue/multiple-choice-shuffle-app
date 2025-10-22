@@ -67,7 +67,7 @@
 
 @media (min-width: 768px) {
   .questionText h2 {
-    font-size: var(--font-size-3xl);
+    font-size: var(--font-size-lg);
   }
   
   .answersGrid {
@@ -78,7 +78,7 @@
 
 @media (min-width: 1024px) {
   .questionText h2 {
-    font-size: var(--font-size-4xl);
+    font-size: var(--font-size-2xl);
   }
 }
 
@@ -94,7 +94,7 @@
   }
   
   .questionText h2 {
-    font-size: var(--font-size-xl);
+    font-size: var(--font-size-lg);
     line-height: 1.3;
   }
 }
