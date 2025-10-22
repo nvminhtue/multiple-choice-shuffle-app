@@ -1,6 +1,6 @@
 # Question Database Conversion Guide
 
-This guide helps you convert the Word document "Copy of Đề 270 - ĐA ôn thi đấu thầu kỳ 2.docx" into a JSON database for your quiz application.
+This guide helps you convert the Word document "database.docx" into a JSON database for your quiz application.
 
 ## 📋 Overview
 

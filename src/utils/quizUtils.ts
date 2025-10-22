@@ -377,7 +377,7 @@ export function formatValidationErrors(errors: ValidationError[]): string {
 export async function loadSampleQuizData(): Promise<QuizQuestion[]> {
   // Try to load the main database first, fallback to sample data
   try {
-    return await loadQuizData("/questions-database.json");
+    return await loadQuizData("/questions_with_answers.json");
   } catch (error) {
     console.warn("Could not load main question database, falling back to sample data:", error);
     return loadQuizData("/sampleQuiz.json");

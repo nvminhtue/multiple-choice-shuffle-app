@@ -51,7 +51,7 @@ module.exports = questions;
 console.log(`
 INSTRUCTIONS FOR CONVERTING WORD DOCUMENT:
 
-1. Open the Word document: "Copy of Đề 270 - ĐA ôn thi đấu thầu kỳ 2.docx"
+1. Open the Word document: "database.docx"
 
 2. For each question:
    - Copy the question text (usually starts with "Câu [number]:")

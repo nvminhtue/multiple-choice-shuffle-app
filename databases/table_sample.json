@@ -1,0 +1,402 @@
+[
+  {
+    "row_number": 1,
+    "cells": [
+      {
+        "column": 1,
+        "text": "1",
+        "has_red_text": false
+      },
+      {
+        "column": 2,
+        "text": "Trường hợp nào sau đây bắt buộc phải lựa chọn nhà thầu theo quy định tại Luật\nĐấu thầu?",
+        "has_red_text": false
+      },
+      {
+        "column": 3,
+        "text": "A. Gói thầu thuộc dự án sử dụng vốn ngân sách nhà nước của cơ quan nhà nước\nB. Lựa chọn nhà thầu của doanh nghiệp nhà nước không sử dụng vốn ngân sách nhà nước\nC. Lựa chọn nhà thầu của đơn vị sự nghiệp công lập tự bảo đảm chi thường xuyên không sử dụng ngân sách nhà nước\nD. Việc thuê, mua, thuê mua nhà, trụ sở, tài sản gắn liền với đất",
+        "has_red_text": true
+      }
+    ]
+  },
+  {
+    "row_number": 2,
+    "cells": [
+      {
+        "column": 1,
+        "text": "2",
+        "has_red_text": false
+      },
+      {
+        "column": 2,
+        "text": "Chọn phương án đúng về phạm vi điều chỉnh của Luật Đấu thầu?",
+        "has_red_text": false
+      },
+      {
+        "column": 3,
+        "text": "A. Quy định về quản lý nhà nước đối với hoạt động đấu thầu\nB. Quy định về thẩm quyền và trách nhiệm của các cơ quan, tổ chức, cá nhân trong hoạt động đấu thầu\nC. Quy định về hoạt động lựa chọn nhà thầu thực hiện gói thầu, hoạt động lựa chọn nhà đầu tư thực hiện dự án đầu tư kinh doanh\nD. Tất cả phương án trên đều đúng",
+        "has_red_text": true
+      }
+    ]
+  },
+  {
+    "row_number": 3,
+    "cells": [
+      {
+        "column": 1,
+        "text": "3",
+        "has_red_text": false
+      },
+      {
+        "column": 2,
+        "text": "Trường hợp nào sau đây không thuộc đối tượng áp dụng của Luật Đấu thầu?",
+        "has_red_text": false
+      },
+      {
+        "column": 3,
+        "text": "A. Gói thầu mua thuốc, hoá chất, vật tư xét nghiệm sử dụng nguồn ngân sách nhà nước của bệnh viện công lập A\nB. Gói thầu xây dựng đường giao thông sử dụng vốn đầu tư công do Ban Quản lý dự án đầu tư xây dựng công trình tỉnh A làm chủ đầu tư\nC. Gói thầu mua sắm trang thiết bị làm việc sử dụng vốn nhà nước của Văn phòng UBND tỉnh A\nD. Hoạt động mua phần mềm kế toán của hộ kinh doanh cá thể",
+        "has_red_text": true
+      }
+    ]
+  },
+  {
+    "row_number": 4,
+    "cells": [
+      {
+        "column": 1,
+        "text": "4",
+        "has_red_text": false
+      },
+      {
+        "column": 2,
+        "text": "Theo quy định pháp luật về đấu thầu, gói thầu nào là gói thầu cung cấp dịch vụ\ntư vấn?",
+        "has_red_text": false
+      },
+      {
+        "column": 3,
+        "text": "A. Thiết kế và cung cấp hệ thống xử lý nước thải\nB. Gói thầu lập nhiệm vụ quy hoạch vùng\nC. Gói thầu quảng cáo trên nền tảng xã hội và phát sóng trên VTV\nD. Gói thầu mua phần mềm kế toán MISA",
+        "has_red_text": true
+      }
+    ]
+  },
+  {
+    "row_number": 5,
+    "cells": [
+      {
+        "column": 1,
+        "text": "5",
+        "has_red_text": false
+      },
+      {
+        "column": 2,
+        "text": "Theo quy định pháp luật về đấu thầu, gói thầu nào là gói thầu cung cấp dịch vụ\nphi tư vấn?",
+        "has_red_text": false
+      },
+      {
+        "column": 3,
+        "text": "A. Gói thầu in sổ công tác của tỉnh A\nB. Gói thầu thuê kiểm toán dự án\nC. Gói thầu mua phần mềm kế toán hỗ trợ doanh nghiệp khởi nghiệp sáng tạo, doanh nghiệp nhỏ do phụ nữ làm chủ\nD. Gói thầu xây dựng trụ sở làm việc của tỉnh A",
+        "has_red_text": true
+      }
+    ]
+  },
+  {
+    "row_number": 6,
+    "cells": [
+      {
+        "column": 1,
+        "text": "6",
+        "has_red_text": false
+      },
+      {
+        "column": 2,
+        "text": "Theo quy định pháp luật về đấu thầu, đấu thầu là gì?",
+        "has_red_text": false
+      },
+      {
+        "column": 3,
+        "text": "A. Là quá trình lựa chọn nhà thầu để ký kết, thực hiện hợp đồng cung cấp dịch vụ tư vấn, dịch vụ phi tư vấn, mua sắm hàng hóa, xây lắp trên cơ sở bảo đảm cạnh tranh, công bằng, minh bạch, hiệu quả kinh tế và trách nhiệm giải trình\nB. Là quá trình lựa chọn nhà đầu tư để ký kết, thực hiện hợp đồng dự án đầu tư kinh doanh trên cơ sở bảo đảm cạnh tranh, công bằng, minh bạch, hiệu quả kinh tế và trách nhiệm giải trình\nC. Là quá trình lựa chọn đơn vị để thực hiện hợp đồng thông qua các quy trình, thủ tục do pháp luật đấu thầu quy định.\nD. Phương án A và B đều đúng",
+        "has_red_text": true
+      }
+    ]
+  },
+  {
+    "row_number": 7,
+    "cells": [
+      {
+        "column": 1,
+        "text": "7",
+        "has_red_text": false
+      },
+      {
+        "column": 2,
+        "text": "Đấu thầu quốc tế là gì?",
+        "has_red_text": false
+      },
+      {
+        "column": 3,
+        "text": "A. Là hoạt động đấu thầu mà nhà thầu trong nước, nước ngoài được tham dự thầu\nB. Là hoạt động đấu thầu mà nhà thầu trong nước, nước ngoài được tham dự thầu, trong đó nhà thầu trong nước bắt buộc phải liên danh với nhà thầu nước ngoài\nC. Là hoạt động đấu thầu chỉ nhà thầu quốc tế được phép tham dự thầu\nD. Là hoạt động đấu thầu chỉ nhà thầu trong nước được phép tham dự thầu",
+        "has_red_text": true
+      }
+    ]
+  },
+  {
+    "row_number": 8,
+    "cells": [
+      {
+        "column": 1,
+        "text": "8",
+        "has_red_text": false
+      },
+      {
+        "column": 2,
+        "text": "Giá đề nghị trúng thầu là gì?",
+        "has_red_text": false
+      },
+      {
+        "column": 3,
+        "text": "A. Là giá dự thầu của nhà thầu ghi trong quyết định phê duyệt kết quả lựa chọn nhà thầu.\nB. Là giá dự thầu của nhà thầu được đề nghị trúng thầu sau khi đã được sửa lỗi, hiệu chỉnh sai lệch theo yêu cầu của hồ sơ mời thầu, hồ sơ yêu cầu, trừ đi giá trị giảm giá (nếu có)\nC. Là giá dự thầu của nhà thầu chưa tính sửa lỗi, hiệu chỉnh sai lệch và giá trị giảm giá (nếu có)\nD. Là giá trị ghi trong hợp đồng giữa chủ đầu tư và nhà thầu",
+        "has_red_text": true
+      }
+    ]
+  },
+  {
+    "row_number": 9,
+    "cells": [
+      {
+        "column": 1,
+        "text": "9",
+        "has_red_text": false
+      },
+      {
+        "column": 2,
+        "text": "Theo quy định pháp luật về đấu thầu, hàng hóa gồm?",
+        "has_red_text": false
+      },
+      {
+        "column": 3,
+        "text": "A. Máy móc, thiết bị, nguyên liệu, nhiên liệu, vật liệu, vật tư, phụ tùng; sản phẩm; phương tiện; hàng tiêu dùng, phần mềm thương mại\nB. Thuốc, hóa chất, vật tư xét nghiệm, thiết bị y tế\nC. Phương án A và B đều đúng\nD. Logistics, bảo hiểm, quảng cáo, nghiệm thu chạy thử, chụp ảnh vệ tinh",
+        "has_red_text": true
+      }
+    ]
+  },
+  {
+    "row_number": 10,
+    "cells": [
+      {
+        "column": 1,
+        "text": "10",
+        "has_red_text": false
+      },
+      {
+        "column": 2,
+        "text": "Đối tượng được hưởng ưu đãi trong lựa chọn nhà thầu là gì?",
+        "has_red_text": false
+      },
+      {
+        "column": 3,
+        "text": "A. Hàng hóa có xuất xứ Việt Nam\nB. Nhà thầu trong nước sản xuất hàng hóa có xuất xứ Việt Nam phù hợp với hồ sơ mời thầu\nC. Sản phẩm, dịch vụ thân thiện môi trường theo quy định của pháp luật về bảo vệ môi trường\nD. Tất cả các phương án trên đều đúng",
+        "has_red_text": true
+      }
+    ]
+  },
+  {
+    "row_number": 11,
+    "cells": [
+      {
+        "column": 1,
+        "text": "11",
+        "has_red_text": false
+      },
+      {
+        "column": 2,
+        "text": "Nhà thầu trong nước nào được hưởng ưu đãi trong lựa chọn nhà thầu?",
+        "has_red_text": false
+      },
+      {
+        "column": 3,
+        "text": "A. Nhà thầu trong nước sản xuất hàng hóa có xuất xứ Việt Nam phù hợp với hồ sơ mời thầu\nB. Nhà thầu trong nước tham dự thầu với tư cách độc lập hoặc liên danh với nhà thầu trong nước khác khi tham dự đấu thầu quốc tế\nC. Nhà thầu có sử dụng lao động nữ, thương binh, người khuyết tật hoặc người dân tộc thiểu số\nD. Tất cả các phương án trên đều đúng",
+        "has_red_text": true
+      }
+    ]
+  },
+  {
+    "row_number": 12,
+    "cells": [
+      {
+        "column": 1,
+        "text": "12",
+        "has_red_text": false
+      },
+      {
+        "column": 2,
+        "text": "Trường hợp nào sau đây cơ quan, tổ chức, doanh nghiệp được tự quyết định việc lựa chọn nhà thầu trên cơ sở bảo đảm công khai, minh bạch, hiệu quả và trách nhiệm giải trình?",
+        "has_red_text": false
+      },
+      {
+        "column": 3,
+        "text": "A. Thực hiện gói thầu thuộc dự án sử dụng vốn đầu tư công của cơ quan nhà nước\nB. Thực hiện gói thầu thuộc dự án sử dụng vốn đầu tư công của đơn vị sự nghiệp công lập bảo đảm một phần chi thường xuyên\nC. Thực hiện gói thầu thuộc dự án sử dụng vốn ngân sách nhà nước của doanh nghiệp nhà nước\nD. Lựa chọn nhà thầu của doanh nghiệp nhà nước không sử dụng vốn ngân sách nhà nước, đơn vị sự nghiệp công lập tự bảo đảm chi thường xuyên và chi đầu tư, đơn vị sự nghiệp công lập tự bảo đảm chi thường xuyên không sử dụng ngân sách nhà nước",
+        "has_red_text": true
+      }
+    ]
+  },
+  {
+    "row_number": 13,
+    "cells": [
+      {
+        "column": 1,
+        "text": "13",
+        "has_red_text": false
+      },
+      {
+        "column": 2,
+        "text": "Ngôn ngữ sử dụng đối với đấu thầu quốc tế là gì?",
+        "has_red_text": false
+      },
+      {
+        "column": 3,
+        "text": "A. Tiếng Việt\nB. Tiếng Đức\nC. Tiếng Anh hoặc tiếng Việt và tiếng Anh\nD. Tiếng Đức hoặc tiếng Anh",
+        "has_red_text": true
+      }
+    ]
+  },
+  {
+    "row_number": 14,
+    "cells": [
+      {
+        "column": 1,
+        "text": "14",
+        "has_red_text": false
+      },
+      {
+        "column": 2,
+        "text": "Đối với đấu thầu quốc tế, trường hợp ngôn ngữ sử dụng trong hồ sơ mời thầu\nlà tiếng Việt và tiếng Anh thì khi tham dự thầu, nhà thầu sử dụng ngôn ngữ gì?",
+        "has_red_text": false
+      },
+      {
+        "column": 3,
+        "text": "A. Chỉ tiếng Việt\nB. Chỉ tiếng Anh\nC. Tiếng Việt hoặc tiếng Anh\nD. Bắt buộc cả tiếng Việt và tiếng Anh",
+        "has_red_text": true
+      }
+    ]
+  },
+  {
+    "row_number": 15,
+    "cells": [
+      {
+        "column": 1,
+        "text": "15",
+        "has_red_text": false
+      },
+      {
+        "column": 2,
+        "text": "Điều kiện để tổ chức đấu thầu quốc tế lựa chọn nhà thầu thực hiện gói thầu mua\nsắm hàng hóa là gì?",
+        "has_red_text": false
+      },
+      {
+        "column": 3,
+        "text": "A. Gói thầu mua sắm hàng hóa thông dụng, đơn giản, có sẵn trên thị trường\nB. Gói thầu mua sắm hàng hóa mà hàng hóa đó trong nước sản xuất được và đáp ứng các yêu cầu về kỹ thuật, chất lượng, giá nhưng chủ đầu tư yêu cầu phải mua hàng hóa nhập khẩu\nC. Gói thầu mua sắm hàng hóa mà hàng hóa đó trong nước không sản xuất được hoặc sản xuất được nhưng không đáp ứng một trong các yêu cầu về kỹ thuật, chất lượng, giá\nD. Gói thầu mua sắm hàng hóa thông dụng đã được nhập khẩu và chào bán tại Việt Nam nhưng hàng hóa đó trong nước không sản xuất được",
+        "has_red_text": true
+      }
+    ]
+  },
+  {
+    "row_number": 16,
+    "cells": [
+      {
+        "column": 1,
+        "text": "16",
+        "has_red_text": false
+      },
+      {
+        "column": 2,
+        "text": "Trong trường hợp hủy thầu, toàn bộ hồ sơ liên quan đến quá trình lựa chọn nhà thầu của gói thầu đó có cần phải lưu trữ không?",
+        "has_red_text": false
+      },
+      {
+        "column": 3,
+        "text": "A. Không cần lưu trữ, hủy hồ sơ ngay sau khi quyết định hủy thầu được ban hành nhưng phải đảm bảo thông tin không bị tiết lộ\nB. Không cần lưu trữ, trả lại hồ sơ cho nhà thầu theo nguyên trạng ngay sau khi quyết định hủy thầu được ban hành\nC. Có cần lưu trữ, trong thời hạn 05 năm kể từ ngày quyết định hủy thầu được ban hành\nD. Có cần lưu trữ, trong thời hạn 03 năm kể từ ngày quyết định hủy thầu được ban hành",
+        "has_red_text": true
+      }
+    ]
+  },
+  {
+    "row_number": 17,
+    "cells": [
+      {
+        "column": 1,
+        "text": "17",
+        "has_red_text": false
+      },
+      {
+        "column": 2,
+        "text": "Trường hợp hồ sơ đề xuất về tài chính của nhà thầu không vượt qua bước đánh giá về kỹ thuật, nhà thầu từ chối nhận lại hồ sơ đề xuất của mình thì Chủ đầu tư phải xử lý như thế nào?",
+        "has_red_text": false
+      },
+      {
+        "column": 3,
+        "text": "A. Chủ đầu tư xem xét, quyết định việc hủy hồ sơ nhưng phải đảm bảo thông tin không bị tiết lộ\nB. Chủ đầu tư phải lưu trữ theo quy định của pháp luật về lưu trữ\nC. Chủ đầu tư lưu trữ tối thiểu 05 năm\nD. Tất cả các phương án trên đều sai",
+        "has_red_text": true
+      }
+    ]
+  },
+  {
+    "row_number": 18,
+    "cells": [
+      {
+        "column": 1,
+        "text": "18",
+        "has_red_text": false
+      },
+      {
+        "column": 2,
+        "text": "Hồ sơ hoàn công và quyết toán của gói thầu được lưu trữ theo quy định nào?",
+        "has_red_text": false
+      },
+      {
+        "column": 3,
+        "text": "A. Quy định nội bộ của nhà thầu\nB. Quy định của tư vấn giám sát\nC. Quy định của pháp luật về lưu trữ\nD. Tất cả phương án trên đều sai",
+        "has_red_text": true
+      }
+    ]
+  },
+  {
+    "row_number": 19,
+    "cells": [
+      {
+        "column": 1,
+        "text": "19",
+        "has_red_text": false
+      },
+      {
+        "column": 2,
+        "text": "Đối với gói thầu xây lắp đấu thầu không qua mạng, hồ sơ đề xuất tài chính của nhà thầu không vượt qua bước đánh giá về kỹ thuật sẽ được trả lại khi nào?",
+        "has_red_text": false
+      },
+      {
+        "column": 3,
+        "text": "A. Khi gửi thư mời thương thảo\nB. Khi kết thúc giai đoạn đánh giá kỹ thuật\nC. Khi hoàn trả bảo đảm dự thầu của nhà thầu không được lựa chọn hoặc đăng tải kết quả lựa chọn nhà thầu\nD. Khi ký hợp đồng",
+        "has_red_text": true
+      }
+    ]
+  },
+  {
+    "row_number": 20,
+    "cells": [
+      {
+        "column": 1,
+        "text": "20",
+        "has_red_text": false
+      },
+      {
+        "column": 2,
+        "text": "Đối với đấu thầu quốc tế, hồ sơ mời thầu được phát hành như thế nào?",
+        "has_red_text": false
+      },
+      {
+        "column": 3,
+        "text": "A. HSMT được phát hành trên Hệ thống mạng đấu thầu quốc gia; Nhà thầu nộp tiền mua bản điện tử hồ sơ mời thầu khi nộp hồ sơ dự thầu\nB. HSMT được bán vào giờ hành chính từ thứ 2 tới thứ 6 tại địa chỉ do Chủ đầu tư quy định\nC. Phương án A và B đều đúng\nD. Phương án A và B đều sai",
+        "has_red_text": true
+      }
+    ]
+  }
+]
