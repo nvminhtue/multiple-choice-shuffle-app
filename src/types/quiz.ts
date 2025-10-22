@@ -17,6 +17,7 @@ export interface ShuffledAnswer {
   key: "a" | "b" | "c" | "d";
   text: string;
   isCorrect: boolean;
+  displayKey?: "a" | "b" | "c" | "d";
 }
 
 export interface QuizState {

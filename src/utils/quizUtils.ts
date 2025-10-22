@@ -70,7 +70,7 @@ export function validateQuizQuestion(
   } else {
     const answers = q.answers as Record<string, unknown>;
     const requiredAnswerKeys: AnswerKey[] = ["a", "b", "c", "d"];
-    
+
     for (const key of requiredAnswerKeys) {
       if (!answers[key]) {
         errors.push({
@@ -97,7 +97,7 @@ export function validateQuizQuestion(
     const answerTexts = requiredAnswerKeys
       .map(key => answers[key])
       .filter(text => typeof text === "string" && text.trim().length > 0);
-    
+
     const uniqueTexts = new Set(answerTexts.map(text => (text as string).trim().toLowerCase()));
     if (answerTexts.length > 0 && uniqueTexts.size !== answerTexts.length) {
       errors.push({
@@ -204,20 +204,28 @@ function shuffleArray<T>(array: T[]): T[] {
 /**
  * Converts a question's answers object to a shuffled array of answer options
  * @param question - The quiz question containing answers and correct result
- * @returns Array of shuffled answers with correct answer identification
+ * @returns Array of shuffled answers with correct answer identification and alphabetical display keys
  */
 export function shuffleAnswers(question: QuizQuestion): ShuffledAnswer[] {
   const answerKeys: AnswerKey[] = ["a", "b", "c", "d"];
 
-  // Create array of answer objects
+  // Create array of answer objects with original keys
   const answers: ShuffledAnswer[] = answerKeys.map((key) => ({
     key,
     text: question.answers[key],
     isCorrect: key === question.result,
   }));
 
-  // Return shuffled array
-  return shuffleArray(answers);
+  // Shuffle the array
+  const shuffledAnswers = shuffleArray(answers);
+
+  // Keep original keys for validation, but add display keys for UI
+  return shuffledAnswers.map((answer, index) => ({
+    key: answer.key, // Keep original key for validation
+    text: answer.text,
+    isCorrect: answer.isCorrect,
+    displayKey: answerKeys[index], // Add display key for UI (a, b, c, d in order)
+  }));
 }
 
 /**
@@ -243,7 +251,7 @@ export async function loadQuizData(source: string): Promise<QuizQuestion[]> {
       const timeoutId = setTimeout(() => controller.abort(), 10000); // 10 second timeout
 
       try {
-        response = await fetch(source, { 
+        response = await fetch(source, {
           signal: controller.signal,
           headers: {
             'Accept': 'application/json',

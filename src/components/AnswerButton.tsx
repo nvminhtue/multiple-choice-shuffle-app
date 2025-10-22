@@ -40,7 +40,8 @@ export function AnswerButton({
   };
 
   const getAriaLabel = () => {
-    let label = `Option ${answer.key.toUpperCase()}: ${answer.text}`;
+    const displayKey = answer.displayKey || answer.key;
+    let label = `Option ${displayKey.toUpperCase()}: ${answer.text}`;
     
     if (isDisabled && isSelected && !answer.isCorrect) {
       label += " - Incorrect answer";
@@ -67,7 +68,7 @@ export function AnswerButton({
       aria-checked={isSelected}
     >
       <span className={styles.answerKey} aria-hidden="true">
-        {answer.key.toUpperCase()}
+        {(answer.displayKey || answer.key).toUpperCase()}
       </span>
       <span className={styles.answerText}>{answer.text}</span>
     </button>
