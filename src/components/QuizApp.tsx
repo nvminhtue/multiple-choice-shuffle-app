@@ -1,12 +1,21 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import type { QuizQuestion, QuizState } from "../types";
-import { loadSampleQuizData } from "../utils/quizUtils";
+import React, { useState, useEffect } from "react";
+import type { QuizQuestion, QuizState, BatchInfo, BatchState } from "../types/quiz";
+import { 
+  loadSampleQuizData, 
+  safeCalculateBatches, 
+  safeLoadBatchQuestions,
+  validateBatchState,
+  formatValidationErrors
+} from "../utils/quizUtils";
 import { QuestionCard } from "./QuestionCard";
 import { FeedbackDisplay } from "./FeedbackDisplay";
 import { ProgressIndicator } from "./ProgressIndicator";
 import { QuizComplete } from "./QuizComplete";
+import { BatchSelector } from "./BatchSelector";
+import { BatchResults } from "./BatchResults";
+import { LoadingSpinner } from "./LoadingSpinner";
 import styles from "./QuizApp.module.css";
 
 export function QuizApp() {
@@ -19,19 +28,26 @@ export function QuizApp() {
     score: 0,
   });
 
+  const [batchState, setBatchState] = useState<BatchState>({
+    availableBatches: [],
+    selectedBatch: null,
+    batchQuestions: [],
+  });
+
+  const [isBatchSelected, setIsBatchSelected] = useState(false);
+  const [allQuestions, setAllQuestions] = useState<QuizQuestion[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [isBatchLoading, setIsBatchLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Initialize quiz data on component mount
+  // Initialize quiz data on component mount with lazy loading
   useEffect(() => {
     const initializeQuiz = async () => {
       try {
         setIsLoading(true);
         setError(null);
         
-        // Add a small delay to show loading state (for UX)
-        await new Promise(resolve => setTimeout(resolve, 100));
-        
+        // Lazy loading: Only load question metadata initially, not full questions
         const questions = await loadSampleQuizData();
         
         // Additional validation after loading
@@ -39,15 +55,37 @@ export function QuizApp() {
           throw new Error("No quiz questions available. Please check the quiz data file.");
         }
 
-        setQuizState(prevState => ({
-          ...prevState,
-          questions,
-          currentQuestionIndex: 0,
-          selectedAnswer: null,
-          showFeedback: false,
-          isQuizComplete: false,
-          score: 0,
-        }));
+        // Store all questions for batch processing
+        setAllQuestions(questions);
+
+        // Calculate available batches with safe fallback
+        const batches = safeCalculateBatches(questions.length);
+        
+        // Validate that we have valid batches
+        if (batches.length === 0 && questions.length > 0) {
+          console.warn("No batches calculated, falling back to single quiz mode");
+          // Create a fallback single batch
+          const fallbackBatch: BatchInfo = {
+            batchNumber: 1,
+            startIndex: 0,
+            endIndex: questions.length - 1,
+            questionCount: questions.length,
+            label: `1-${questions.length}`
+          };
+          batches.push(fallbackBatch);
+        }
+        
+        setBatchState({
+          availableBatches: batches,
+          selectedBatch: null,
+          batchQuestions: [],
+        });
+
+        // If there are 50 or fewer questions, skip batch selection and proceed directly
+        if (questions.length <= 50 && batches.length > 0) {
+          const singleBatch = batches[0];
+          handleBatchSelection(singleBatch, questions);
+        }
       } catch (err) {
         console.error("Quiz initialization error:", err);
         
@@ -63,6 +101,8 @@ export function QuizApp() {
           errorMessage += "\n\nThis might be due to a network issue or the quiz data file being unavailable.";
         } else if (errorMessage.includes("JSON")) {
           errorMessage += "\n\nThe quiz data file appears to be corrupted or in an invalid format.";
+        } else if (errorMessage.includes("batch")) {
+          errorMessage += "\n\nThere was an issue organizing the questions into batches. You can try reloading the page.";
         }
         
         setError(errorMessage);
@@ -74,10 +114,154 @@ export function QuizApp() {
     initializeQuiz();
   }, []);
 
+  // Handle batch selection with loading states and lazy loading
+  const handleBatchSelection = async (batch: BatchInfo, questions?: QuizQuestion[]) => {
+    try {
+      setIsBatchLoading(true);
+      setError(null);
+      
+      const questionsToUse = questions || allQuestions;
+      
+      // Validate inputs before proceeding
+      if (!questionsToUse || questionsToUse.length === 0) {
+        throw new Error("No questions available for batch selection");
+      }
+      
+      if (!batch) {
+        throw new Error("Invalid batch selection: batch is null or undefined");
+      }
+
+      // Add a small delay to show loading state for better UX
+      await new Promise(resolve => setTimeout(resolve, 150));
+
+      // Validate batch state before loading questions
+      const currentBatchState = {
+        availableBatches: batchState.availableBatches,
+        selectedBatch: batch,
+        batchQuestions: []
+      };
+      
+      const validation = validateBatchState(currentBatchState, questionsToUse);
+      if (!validation.isValid) {
+        console.warn("Batch state validation failed:", validation.errors);
+        // Try to proceed anyway with safe loading
+      }
+      
+      // Lazy load only the questions for this specific batch
+      const batchQuestions = safeLoadBatchQuestions(questionsToUse, batch);
+      
+      // Final validation of loaded questions
+      if (!batchQuestions || batchQuestions.length === 0) {
+        throw new Error("No questions were loaded for the selected batch");
+      }
+      
+      // Update state in a single batch to minimize re-renders
+      setBatchState((prevState: BatchState) => ({
+        ...prevState,
+        selectedBatch: batch,
+        batchQuestions,
+      }));
+
+      setQuizState({
+        questions: batchQuestions,
+        currentQuestionIndex: 0,
+        selectedAnswer: null,
+        showFeedback: false,
+        isQuizComplete: false,
+        score: 0,
+      });
+
+      setIsBatchSelected(true);
+    } catch (err) {
+      console.error("Batch selection error:", err);
+      
+      let errorMessage = "Failed to load batch questions";
+      if (err instanceof Error) {
+        errorMessage = err.message;
+      }
+      
+      // Try fallback to full quiz mode if batch selection fails
+      const questionsToUse = questions || allQuestions;
+      if (questionsToUse && questionsToUse.length > 0) {
+        console.warn("Attempting fallback to full quiz mode");
+        try {
+          setQuizState({
+            questions: questionsToUse,
+            currentQuestionIndex: 0,
+            selectedAnswer: null,
+            showFeedback: false,
+            isQuizComplete: false,
+            score: 0,
+          });
+          
+          setBatchState({
+            availableBatches: [],
+            selectedBatch: null,
+            batchQuestions: questionsToUse,
+          });
+          
+          setIsBatchSelected(true);
+          setError(null);
+          
+          console.log("Successfully fell back to full quiz mode");
+          return;
+        } catch (fallbackErr) {
+          console.error("Fallback to full quiz mode also failed:", fallbackErr);
+          errorMessage += "\n\nFallback to full quiz mode also failed. Please try reloading the page.";
+        }
+      }
+      
+      setError(errorMessage);
+    } finally {
+      setIsBatchLoading(false);
+    }
+  };
+
+  // Handle returning to batch selection with optimized state updates
+  const handleReturnToBatchSelection = () => {
+    // Batch state updates to minimize re-renders
+    setIsBatchSelected(false);
+    setError(null);
+    
+    // Clear batch-specific state while preserving available batches
+    setBatchState((prevState: BatchState) => ({
+      ...prevState,
+      selectedBatch: null,
+      batchQuestions: [], // Clear to free memory
+    }));
+    
+    // Reset quiz state
+    setQuizState({
+      questions: [],
+      currentQuestionIndex: 0,
+      selectedAnswer: null,
+      showFeedback: false,
+      isQuizComplete: false,
+      score: 0,
+    });
+  };
+
   // Retry loading quiz data
   const handleRetry = async () => {
     setError(null);
     setIsLoading(true);
+    setIsBatchSelected(false);
+    
+    // Reset all state
+    setAllQuestions([]);
+    setBatchState({
+      availableBatches: [],
+      selectedBatch: null,
+      batchQuestions: [],
+    });
+    setQuizState({
+      questions: [],
+      currentQuestionIndex: 0,
+      selectedAnswer: null,
+      showFeedback: false,
+      isQuizComplete: false,
+      score: 0,
+    });
     
     try {
       await new Promise(resolve => setTimeout(resolve, 100));
@@ -87,15 +271,34 @@ export function QuizApp() {
         throw new Error("No quiz questions available. Please check the quiz data file.");
       }
 
-      setQuizState(prevState => ({
-        ...prevState,
-        questions,
-        currentQuestionIndex: 0,
-        selectedAnswer: null,
-        showFeedback: false,
-        isQuizComplete: false,
-        score: 0,
-      }));
+      // Store all questions and recalculate batches with safe fallback
+      setAllQuestions(questions);
+      const batches = safeCalculateBatches(questions.length);
+      
+      // Ensure we have at least one batch
+      if (batches.length === 0 && questions.length > 0) {
+        console.warn("No batches calculated during retry, creating fallback batch");
+        const fallbackBatch: BatchInfo = {
+          batchNumber: 1,
+          startIndex: 0,
+          endIndex: questions.length - 1,
+          questionCount: questions.length,
+          label: `1-${questions.length}`
+        };
+        batches.push(fallbackBatch);
+      }
+      
+      setBatchState({
+        availableBatches: batches,
+        selectedBatch: null,
+        batchQuestions: [],
+      });
+
+      // If there are 50 or fewer questions, skip batch selection
+      if (questions.length <= 50 && batches.length > 0) {
+        const singleBatch = batches[0];
+        handleBatchSelection(singleBatch, questions);
+      }
     } catch (err) {
       console.error("Quiz retry error:", err);
       
@@ -103,6 +306,9 @@ export function QuizApp() {
       if (err instanceof Error) {
         errorMessage = err.message;
       }
+      
+      // Provide additional context for retry failures
+      errorMessage += "\n\nIf this problem persists, please check your internet connection and try refreshing the page.";
       
       setError(errorMessage);
     } finally {
@@ -165,7 +371,7 @@ export function QuizApp() {
     }));
   };
 
-  // Handle quiz restart
+  // Handle quiz restart (restart current batch)
   const handleRestartQuiz = () => {
     setQuizState(prevState => ({
       ...prevState,
@@ -217,8 +423,50 @@ export function QuizApp() {
     );
   }
 
+  // Loading state during batch transition
+  if (isBatchLoading) {
+    return (
+      <main className={styles.quizContainer} role="main">
+        <LoadingSpinner 
+          message="Loading batch questions..." 
+          size="large"
+          className={styles.batchLoadingSpinner}
+        />
+      </main>
+    );
+  }
+
+  // Batch selection state (when batches are available but none selected)
+  if (!isBatchSelected && batchState.availableBatches.length > 0 && allQuestions.length > 50) {
+    return (
+      <BatchSelector
+        batches={batchState.availableBatches}
+        onBatchSelect={handleBatchSelection}
+        totalQuestions={allQuestions.length}
+        isLoading={isBatchLoading}
+        error={error}
+        onRetry={handleRetry}
+      />
+    );
+  }
+
   // Quiz completion state
   if (quizState.isQuizComplete) {
+    // Use BatchResults when in batch mode (more than 50 total questions and batch selected)
+    if (allQuestions.length > 50 && batchState.selectedBatch) {
+      return (
+        <main className={styles.quizContainer} role="main">
+          <BatchResults
+            score={quizState.score}
+            batchInfo={batchState.selectedBatch}
+            onSelectNewBatch={handleReturnToBatchSelection}
+            onRetryBatch={handleRestartQuiz}
+          />
+        </main>
+      );
+    }
+    
+    // Use QuizComplete for single-session mode (50 or fewer questions)
     return (
       <main className={styles.quizContainer} role="main">
         <QuizComplete
@@ -292,6 +540,7 @@ export function QuizApp() {
       <ProgressIndicator
         currentQuestion={quizState.currentQuestionIndex + 1}
         totalQuestions={quizState.questions.length}
+        batchInfo={batchState.selectedBatch}
       />
 
       <QuestionCard

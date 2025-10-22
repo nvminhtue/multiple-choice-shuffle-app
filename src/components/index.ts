@@ -1,6 +1,10 @@
 export { AnswerButton } from "./AnswerButton";
+export { BatchResults } from "./BatchResults";
+export { BatchSelector } from "./BatchSelector";
 export { QuestionCard } from "./QuestionCard";
 export { FeedbackDisplay } from "./FeedbackDisplay";
 export { ProgressIndicator } from "./ProgressIndicator";
 export { QuizComplete } from "./QuizComplete";
 export { QuizApp } from "./QuizApp";
+export { ErrorBoundary } from "./ErrorBoundary";
+export { LoadingSpinner } from "./LoadingSpinner";

@@ -1,7 +1,8 @@
 export {
+  calculateBatches,
+  loadBatchQuestions,
   loadQuizData,
   loadSampleQuizData,
-  shuffleAnswers,
   validateQuizData,
   validateQuizQuestion,
 } from "./quizUtils";

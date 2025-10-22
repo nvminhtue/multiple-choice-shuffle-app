@@ -1,4 +1,4 @@
-import type { AnswerKey, QuizQuestion, ShuffledAnswer } from "../types/quiz";
+import type { AnswerKey, QuizQuestion, BatchInfo, BatchState } from "../types/quiz";
 
 /**
  * Validation error details for quiz questions
@@ -187,46 +187,7 @@ export function validateQuizData(
   return { isValid: true, errors: [], questions: validQuestions };
 }
 
-/**
- * Fisher-Yates shuffle algorithm implementation
- * @param array - Array to shuffle
- * @returns A new shuffled array
- */
-function shuffleArray<T>(array: T[]): T[] {
-  const shuffled = [...array];
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-  }
-  return shuffled;
-}
 
-/**
- * Converts a question's answers object to a shuffled array of answer options
- * @param question - The quiz question containing answers and correct result
- * @returns Array of shuffled answers with correct answer identification and alphabetical display keys
- */
-export function shuffleAnswers(question: QuizQuestion): ShuffledAnswer[] {
-  const answerKeys: AnswerKey[] = ["a", "b", "c", "d"];
-
-  // Create array of answer objects with original keys
-  const answers: ShuffledAnswer[] = answerKeys.map((key) => ({
-    key,
-    text: question.answers[key],
-    isCorrect: key === question.result,
-  }));
-
-  // Shuffle the array
-  const shuffledAnswers = shuffleArray(answers);
-
-  // Keep original keys for validation, but add display keys for UI
-  return shuffledAnswers.map((answer, index) => ({
-    key: answer.key, // Keep original key for validation
-    text: answer.text,
-    isCorrect: answer.isCorrect,
-    displayKey: answerKeys[index], // Add display key for UI (a, b, c, d in order)
-  }));
-}
 
 /**
  * Loads quiz data from a JSON file or API endpoint
@@ -389,5 +350,351 @@ export async function loadSampleQuizData(): Promise<QuizQuestion[]> {
   } catch (error) {
     console.warn("Could not load main question database, falling back to sample data:", error);
     return loadQuizData("/sampleQuiz.json");
+  }
+}
+
+// Memoization cache for batch calculations to improve performance
+const batchCalculationCache = new Map<number, BatchInfo[]>();
+
+/**
+ * Safely calculates batches with fallback to single batch mode and memoization
+ * @param totalQuestions - Total number of questions
+ * @returns Array of BatchInfo objects, or single batch if calculation fails
+ */
+export function safeCalculateBatches(totalQuestions: number): BatchInfo[] {
+  // Check cache first for performance optimization
+  if (batchCalculationCache.has(totalQuestions)) {
+    return batchCalculationCache.get(totalQuestions)!;
+  }
+  
+  try {
+    const batches = calculateBatches(totalQuestions);
+    // Cache the result for future use
+    batchCalculationCache.set(totalQuestions, batches);
+    return batches;
+  } catch (error) {
+    console.warn("Batch calculation failed, falling back to single batch mode:", error);
+    
+    // Fallback: create a single batch containing all questions
+    if (totalQuestions > 0) {
+      const fallbackBatch = [{
+        batchNumber: 1,
+        startIndex: 0,
+        endIndex: totalQuestions - 1,
+        questionCount: totalQuestions,
+        label: `1-${totalQuestions}`
+      }];
+      
+      // Cache the fallback result too
+      batchCalculationCache.set(totalQuestions, fallbackBatch);
+      return fallbackBatch;
+    }
+    
+    const emptyResult: BatchInfo[] = [];
+    batchCalculationCache.set(totalQuestions, emptyResult);
+    return emptyResult;
+  }
+}
+
+// Cache for batch questions to avoid re-slicing arrays
+const batchQuestionsCache = new Map<string, QuizQuestion[]>();
+
+/**
+ * Clears performance caches (useful for testing or memory management)
+ */
+export function clearPerformanceCaches(): void {
+  batchCalculationCache.clear();
+  batchQuestionsCache.clear();
+}
+
+/**
+ * Safely loads batch questions with validation, fallback, and caching
+ * @param allQuestions - Complete array of quiz questions
+ * @param batch - BatchInfo object specifying which questions to extract
+ * @returns Array of QuizQuestion objects for the specified batch
+ */
+export function safeLoadBatchQuestions(
+  allQuestions: QuizQuestion[], 
+  batch: BatchInfo
+): QuizQuestion[] {
+  // Create cache key based on batch info and questions length
+  const cacheKey = `${batch.startIndex}-${batch.endIndex}-${allQuestions.length}`;
+  
+  // Check cache first for performance
+  if (batchQuestionsCache.has(cacheKey)) {
+    return batchQuestionsCache.get(cacheKey)!;
+  }
+  
+  try {
+    const batchQuestions = loadBatchQuestions(allQuestions, batch);
+    // Cache the result for future use
+    batchQuestionsCache.set(cacheKey, batchQuestions);
+    return batchQuestions;
+  } catch (error) {
+    console.warn("Batch question loading failed, attempting fallback:", error);
+    
+    // Fallback: try to extract questions using basic array slicing with bounds checking
+    if (Array.isArray(allQuestions) && allQuestions.length > 0 && batch) {
+      const safeStartIndex = Math.max(0, Math.min(batch.startIndex || 0, allQuestions.length - 1));
+      const safeEndIndex = Math.max(safeStartIndex, Math.min(batch.endIndex || safeStartIndex, allQuestions.length - 1));
+      
+      const fallbackQuestions = allQuestions.slice(safeStartIndex, safeEndIndex + 1);
+      
+      if (fallbackQuestions.length > 0) {
+        console.warn(`Fallback successful: extracted ${fallbackQuestions.length} questions`);
+        // Cache the fallback result too
+        batchQuestionsCache.set(cacheKey, fallbackQuestions);
+        return fallbackQuestions;
+      }
+    }
+    
+    // If all else fails, throw the original error
+    throw error;
+  }
+}
+
+/**
+ * Validates batch state and provides recovery suggestions
+ * @param batchState - Current batch state to validate
+ * @param allQuestions - All available questions
+ * @returns Validation result with suggestions for recovery
+ */
+export function validateBatchState(
+  batchState: BatchState,
+  allQuestions: QuizQuestion[]
+): { isValid: boolean; errors: string[]; suggestions: string[] } {
+  const errors: string[] = [];
+  const suggestions: string[] = [];
+
+  // Validate batch state structure
+  if (!batchState || typeof batchState !== 'object') {
+    errors.push("Batch state is missing or invalid");
+    suggestions.push("Restart the quiz to reinitialize batch state");
+    return { isValid: false, errors, suggestions };
+  }
+
+  // Validate available batches
+  if (!Array.isArray(batchState.availableBatches)) {
+    errors.push("Available batches list is missing or invalid");
+    suggestions.push("Recalculate batches from question data");
+  } else if (batchState.availableBatches.length === 0 && allQuestions.length > 0) {
+    errors.push("No batches available despite having questions");
+    suggestions.push("Recalculate batches or switch to single quiz mode");
+  }
+
+  // Validate selected batch if present
+  if (batchState.selectedBatch) {
+    const batch = batchState.selectedBatch;
+    
+    if (typeof batch.startIndex !== 'number' || batch.startIndex < 0) {
+      errors.push("Selected batch has invalid start index");
+      suggestions.push("Reselect a valid batch");
+    }
+    
+    if (typeof batch.endIndex !== 'number' || batch.endIndex < batch.startIndex) {
+      errors.push("Selected batch has invalid end index");
+      suggestions.push("Reselect a valid batch");
+    }
+    
+    if (batch.startIndex >= allQuestions.length || batch.endIndex >= allQuestions.length) {
+      errors.push("Selected batch indices exceed available questions");
+      suggestions.push("Recalculate batches or select a different batch");
+    }
+  }
+
+  // Validate batch questions if batch is selected
+  if (batchState.selectedBatch && Array.isArray(batchState.batchQuestions)) {
+    if (batchState.batchQuestions.length === 0) {
+      errors.push("Selected batch has no questions loaded");
+      suggestions.push("Reload questions for the selected batch");
+    } else if (batchState.batchQuestions.length !== batchState.selectedBatch.questionCount) {
+      errors.push("Loaded batch questions count does not match expected count");
+      suggestions.push("Reload questions for the selected batch");
+    }
+  }
+
+  return {
+    isValid: errors.length === 0,
+    errors,
+    suggestions
+  };
+}
+
+/**
+ * Calculates batch information from total question count
+ * Divides questions into batches of 50, with the final batch containing remaining questions
+ * @param totalQuestions - Total number of questions to divide into batches
+ * @returns Array of BatchInfo objects representing available batches
+ * @throws Error if input validation fails or batch calculation encounters issues
+ */
+export function calculateBatches(totalQuestions: number): BatchInfo[] {
+  // Validate input type and value
+  if (typeof totalQuestions !== 'number') {
+    throw new Error("Total questions must be a number");
+  }
+
+  if (!Number.isFinite(totalQuestions)) {
+    throw new Error("Total questions must be a finite number");
+  }
+
+  if (!Number.isInteger(totalQuestions)) {
+    throw new Error("Total questions must be an integer");
+  }
+
+  if (totalQuestions < 0) {
+    throw new Error("Total questions cannot be negative");
+  }
+
+  if (totalQuestions === 0) {
+    return [];
+  }
+
+  // Set reasonable limits to prevent memory issues
+  const MAX_QUESTIONS = 10000;
+  if (totalQuestions > MAX_QUESTIONS) {
+    throw new Error(`Total questions cannot exceed ${MAX_QUESTIONS}`);
+  }
+
+  const BATCH_SIZE = 50;
+  const batches: BatchInfo[] = [];
+  
+  try {
+    for (let i = 0; i < totalQuestions; i += BATCH_SIZE) {
+      const startIndex = i;
+      const endIndex = Math.min(i + BATCH_SIZE - 1, totalQuestions - 1);
+      const questionCount = endIndex - startIndex + 1;
+      
+      // Validate calculated values
+      if (startIndex < 0 || endIndex < 0 || questionCount <= 0) {
+        throw new Error(`Invalid batch calculation: startIndex=${startIndex}, endIndex=${endIndex}, questionCount=${questionCount}`);
+      }
+
+      const batchNumber = Math.floor(i / BATCH_SIZE) + 1;
+      const label = `${startIndex + 1}-${endIndex + 1}`;
+      
+      batches.push({
+        batchNumber,
+        startIndex,
+        endIndex,
+        questionCount,
+        label
+      });
+    }
+  } catch (error) {
+    throw new Error(`Failed to calculate batches: ${error instanceof Error ? error.message : 'Unknown error'}`);
+  }
+
+  // Validate the result
+  if (batches.length === 0 && totalQuestions > 0) {
+    throw new Error("Batch calculation failed: no batches were created despite having questions");
+  }
+
+  // Verify batch integrity
+  const totalBatchQuestions = batches.reduce((sum, batch) => sum + batch.questionCount, 0);
+  if (totalBatchQuestions !== totalQuestions) {
+    throw new Error(`Batch calculation error: total batch questions (${totalBatchQuestions}) does not match input (${totalQuestions})`);
+  }
+  
+  return batches;
+}
+
+/**
+ * Extracts questions for a specific batch from the complete question array
+ * @param allQuestions - Complete array of quiz questions
+ * @param batch - BatchInfo object specifying which questions to extract
+ * @returns Array of QuizQuestion objects for the specified batch
+ * @throws Error if input validation fails or batch extraction encounters issues
+ */
+export function loadBatchQuestions(
+  allQuestions: QuizQuestion[], 
+  batch: BatchInfo
+): QuizQuestion[] {
+  // Validate allQuestions parameter
+  if (!Array.isArray(allQuestions)) {
+    throw new Error("allQuestions must be an array");
+  }
+
+  if (allQuestions.length === 0) {
+    throw new Error("allQuestions array cannot be empty");
+  }
+
+  // Validate batch parameter
+  if (!batch || typeof batch !== "object") {
+    throw new Error("batch must be a valid BatchInfo object");
+  }
+
+  // Validate required batch properties
+  const requiredBatchProps = ['startIndex', 'endIndex', 'questionCount', 'batchNumber', 'label'];
+  for (const prop of requiredBatchProps) {
+    if (!(prop in batch)) {
+      throw new Error(`batch object is missing required property: ${prop}`);
+    }
+  }
+
+  // Validate batch indices
+  if (typeof batch.startIndex !== 'number' || !Number.isInteger(batch.startIndex) || batch.startIndex < 0) {
+    throw new Error("batch.startIndex must be a non-negative integer");
+  }
+
+  if (typeof batch.endIndex !== 'number' || !Number.isInteger(batch.endIndex) || batch.endIndex < batch.startIndex) {
+    throw new Error("batch.endIndex must be an integer >= batch.startIndex");
+  }
+
+  if (typeof batch.questionCount !== 'number' || !Number.isInteger(batch.questionCount) || batch.questionCount <= 0) {
+    throw new Error("batch.questionCount must be a positive integer");
+  }
+
+  // Validate batch boundaries against available questions
+  if (batch.startIndex >= allQuestions.length) {
+    throw new Error(`batch.startIndex (${batch.startIndex}) is beyond the available questions (${allQuestions.length})`);
+  }
+
+  if (batch.endIndex >= allQuestions.length) {
+    throw new Error(`batch.endIndex (${batch.endIndex}) is beyond the available questions (${allQuestions.length})`);
+  }
+
+  // Validate that the batch size matches the expected count
+  const expectedCount = batch.endIndex - batch.startIndex + 1;
+  if (batch.questionCount !== expectedCount) {
+    throw new Error(`batch.questionCount (${batch.questionCount}) does not match calculated count (${expectedCount})`);
+  }
+
+  try {
+    // Extract the questions for this batch
+    const batchQuestions = allQuestions.slice(batch.startIndex, batch.endIndex + 1);
+    
+    // Validate the extracted questions
+    if (batchQuestions.length === 0) {
+      throw new Error("No questions were extracted from the batch");
+    }
+
+    if (batchQuestions.length !== batch.questionCount) {
+      throw new Error(`Extracted ${batchQuestions.length} questions but expected ${batch.questionCount}`);
+    }
+
+    // Validate each extracted question
+    for (let i = 0; i < batchQuestions.length; i++) {
+      const question = batchQuestions[i];
+      if (!question || typeof question !== 'object') {
+        throw new Error(`Invalid question at batch index ${i}: question must be an object`);
+      }
+
+      // Basic validation of question structure
+      if (!question.question || typeof question.question !== 'string') {
+        throw new Error(`Invalid question at batch index ${i}: missing or invalid question text`);
+      }
+
+      if (!question.answers || typeof question.answers !== 'object') {
+        throw new Error(`Invalid question at batch index ${i}: missing or invalid answers object`);
+      }
+
+      if (!question.result || typeof question.result !== 'string') {
+        throw new Error(`Invalid question at batch index ${i}: missing or invalid result`);
+      }
+    }
+
+    return batchQuestions;
+  } catch (error) {
+    throw new Error(`Failed to load batch questions: ${error instanceof Error ? error.message : 'Unknown error'}`);
   }
 }

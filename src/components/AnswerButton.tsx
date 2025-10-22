@@ -1,8 +1,15 @@
-import type { ShuffledAnswer } from "../types";
+import React from "react";
+import type { AnswerKey } from "../types";
 import styles from "./AnswerButton.module.css";
 
+interface Answer {
+  key: AnswerKey;
+  text: string;
+  isCorrect: boolean;
+}
+
 interface AnswerButtonProps {
-  answer: ShuffledAnswer;
+  answer: Answer;
   isSelected: boolean;
   isDisabled: boolean;
   onClick: () => void;
@@ -40,8 +47,7 @@ export function AnswerButton({
   };
 
   const getAriaLabel = () => {
-    const displayKey = answer.displayKey || answer.key;
-    let label = `Option ${displayKey.toUpperCase()}: ${answer.text}`;
+    let label = `Option ${answer.key.toUpperCase()}: ${answer.text}`;
     
     if (isDisabled && isSelected && !answer.isCorrect) {
       label += " - Incorrect answer";
@@ -68,7 +74,7 @@ export function AnswerButton({
       aria-checked={isSelected}
     >
       <span className={styles.answerKey} aria-hidden="true">
-        {(answer.displayKey || answer.key).toUpperCase()}
+        {answer.key.toUpperCase()}
       </span>
       <span className={styles.answerText}>{answer.text}</span>
     </button>

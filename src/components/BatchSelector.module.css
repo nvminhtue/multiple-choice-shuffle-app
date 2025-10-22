@@ -1,0 +1,452 @@
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: var(--spacing-xl);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: var(--background);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: var(--spacing-2xl);
+  width: 100%;
+}
+
+.title {
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+  color: var(--foreground);
+  margin-bottom: var(--spacing-md);
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-size: var(--font-size-lg);
+  color: var(--gray-600);
+  margin-bottom: var(--spacing-lg);
+  line-height: 1.5;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.totalQuestions {
+  font-size: var(--font-size-base);
+  color: var(--gray-700);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: var(--gray-100);
+  border-radius: var(--radius-md);
+  display: inline-block;
+}
+
+.singleBatchNotice {
+  background-color: var(--primary-50);
+  border: 2px solid var(--primary-200);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+  text-align: center;
+  color: var(--primary-700);
+  font-weight: 500;
+}
+
+.batchGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+  width: 100%;
+  max-width: 900px;
+  margin-bottom: var(--spacing-2xl);
+}
+
+.batchCard {
+  position: relative;
+  background-color: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  box-shadow: var(--shadow-sm);
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-family: inherit;
+  width: 100%;
+}
+
+.batchCard:hover:not(.disabled) {
+  border-color: var(--primary-500);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  background-color: var(--primary-50);
+}
+
+.batchCard:focus {
+  outline: 2px solid var(--primary-500);
+  outline-offset: 2px;
+  border-color: var(--primary-500);
+}
+
+.batchCard:focus-visible {
+  outline: 3px solid var(--primary-500);
+  outline-offset: 2px;
+  border-color: var(--primary-500);
+  box-shadow: var(--shadow-lg), 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+.batchCard:active:not(.disabled) {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm);
+}
+
+.batchCard.disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  background-color: var(--gray-100);
+}
+
+.batchNumber {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--primary-600);
+  margin-bottom: var(--spacing-xs);
+}
+
+.batchRange {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--foreground);
+  margin-bottom: var(--spacing-xs);
+}
+
+.batchCount {
+  font-size: var(--font-size-sm);
+  color: var(--gray-600);
+  font-weight: 500;
+}
+
+.loadingOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--gray-300);
+  border-top: 2px solid var(--primary-500);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.footer {
+  text-align: center;
+  width: 100%;
+}
+
+.instructions {
+  font-size: var(--font-size-sm);
+  color: var(--gray-600);
+  line-height: 1.5;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.keyboardInstructions {
+  font-size: var(--font-size-xs);
+  color: var(--gray-500);
+  line-height: 1.4;
+  max-width: 600px;
+  margin: var(--spacing-sm) auto 0;
+  font-style: italic;
+}
+
+.emptyState,
+.errorState {
+  text-align: center;
+  padding: var(--spacing-2xl);
+  background-color: var(--gray-50);
+  border: 2px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  color: var(--gray-700);
+  max-width: 500px;
+  width: 100%;
+}
+
+.errorState {
+  background-color: #fef2f2;
+  border-color: #fecaca;
+  color: #dc2626;
+}
+
+.emptyState h2,
+.errorState h2 {
+  margin: 0 0 var(--spacing-md) 0;
+  color: var(--gray-600);
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+}
+
+.errorState h2 {
+  color: #dc2626;
+}
+
+.emptyState p,
+.errorState p {
+  margin: 0 0 var(--spacing-md) 0;
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+}
+
+.retryButton {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  margin-top: var(--spacing-sm);
+}
+
+.retryButton:hover {
+  background-color: #2563eb;
+}
+
+.retryButton:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Tablet design */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .batchGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-lg);
+  }
+  
+  .batchCard {
+    min-height: 150px;
+  }
+}
+
+/* Mobile design */
+@media (max-width: 768px) {
+  .container {
+    padding: var(--spacing-lg);
+    min-height: 100vh;
+    min-height: 100dvh; /* Dynamic viewport height for mobile */
+  }
+  
+  .title {
+    font-size: var(--font-size-2xl);
+  }
+  
+  .subtitle {
+    font-size: var(--font-size-base);
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .batchGrid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+  }
+  
+  .batchCard {
+    padding: var(--spacing-lg);
+    min-height: 140px;
+  }
+  
+  .batchNumber {
+    font-size: var(--font-size-lg);
+  }
+  
+  .batchRange {
+    font-size: var(--font-size-base);
+  }
+  
+  .header {
+    margin-bottom: var(--spacing-xl);
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: var(--spacing-md);
+  }
+  
+  .title {
+    font-size: var(--font-size-xl);
+  }
+  
+  .batchCard {
+    padding: var(--spacing-md);
+    min-height: 120px;
+  }
+  
+  .totalQuestions {
+    font-size: var(--font-size-sm);
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+  
+  .singleBatchNotice {
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+  }
+}
+
+/* Landscape orientation on mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+  .container {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    justify-content: flex-start;
+    padding-top: var(--spacing-lg);
+  }
+  
+  .header {
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  .batchGrid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  .batchCard {
+    min-height: 100px;
+    padding: var(--spacing-md);
+  }
+}
+
+/* Ultra-wide screens */
+@media (min-width: 1920px) {
+  .container {
+    max-width: 1600px;
+  }
+  
+  .batchGrid {
+    grid-template-columns: repeat(5, 1fr);
+    max-width: 1600px;
+  }
+}
+
+/* Large screens */
+@media (min-width: 1200px) {
+  .batchGrid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    max-width: 1200px;
+  }
+}
+
+/* Extra large screens */
+@media (min-width: 1440px) {
+  .batchGrid {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 1400px;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .batchCard {
+    border-width: 3px;
+  }
+  
+  .batchCard:hover:not(.disabled) {
+    border-width: 3px;
+  }
+  
+  .singleBatchNotice {
+    border-width: 3px;
+  }
+  
+  .emptyState {
+    border-width: 3px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .batchCard {
+    transition: none;
+  }
+  
+  .batchCard:hover:not(.disabled) {
+    transform: none;
+  }
+  
+  .batchCard:active:not(.disabled) {
+    transform: none;
+  }
+  
+  .spinner {
+    animation: none;
+  }
+}
+
+/* Dark mode adjustments */
+@media (prefers-color-scheme: dark) {
+  .loadingOverlay {
+    background-color: rgba(0, 0, 0, 0.8);
+  }
+  
+  .singleBatchNotice {
+    background-color: var(--primary-900);
+    border-color: var(--primary-700);
+    color: var(--primary-200);
+  }
+  
+  .emptyState {
+    background-color: var(--gray-800);
+    border-color: var(--gray-600);
+    color: var(--gray-300);
+  }
+  
+  .emptyState h2 {
+    color: var(--gray-200);
+  }
+}
+
+/* Print styles */
+@media print {
+  .container {
+    min-height: auto;
+    padding: var(--spacing-md);
+  }
+  
+  .batchCard {
+    box-shadow: none;
+    border: 2px solid var(--gray-800);
+    break-inside: avoid;
+  }
+  
+  .loadingOverlay,
+  .spinner {
+    display: none;
+  }
+}

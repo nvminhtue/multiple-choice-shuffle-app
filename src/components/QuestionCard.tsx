@@ -1,6 +1,5 @@
-import { useState, useEffect } from "react";
-import type { QuizQuestion, ShuffledAnswer } from "../types";
-import { shuffleAnswers } from "../utils/quizUtils";
+import React from "react";
+import type { QuizQuestion, AnswerKey } from "../types";
 import { AnswerButton } from "./AnswerButton";
 import styles from "./QuestionCard.module.css";
 
@@ -17,18 +16,19 @@ export function QuestionCard({
   selectedAnswer,
   showFeedback,
 }: QuestionCardProps) {
-  const [shuffledAnswers, setShuffledAnswers] = useState<ShuffledAnswer[]>([]);
-
-  // Shuffle answers when question changes
-  useEffect(() => {
-    setShuffledAnswers(shuffleAnswers(question));
-  }, [question]);
-
   const handleAnswerClick = (answerKey: string) => {
     if (!showFeedback) {
       onAnswerSelect(answerKey);
     }
   };
+
+  // Create answers array in original order (a, b, c, d)
+  const answerKeys: AnswerKey[] = ["a", "b", "c", "d"];
+  const answers = answerKeys.map((key) => ({
+    key,
+    text: question.answers[key],
+    isCorrect: key === question.result,
+  }));
 
   return (
     <section 
@@ -44,7 +44,7 @@ export function QuestionCard({
         <legend className="sr-only">
           Choose your answer from the options below
         </legend>
-        {shuffledAnswers.map((answer, index) => (
+        {answers.map((answer) => (
           <AnswerButton
             key={answer.key}
             answer={answer}
